@@ -1,0 +1,9 @@
+EcoPanamá - Reporte de impacto
+Generado: 2026-11-13 14:40
+
+Jornada                              Fecha       Tipo           Árboles sembrados  Kg reciclados  Participantes
+---------------------------------------------------------------------------------------------------------------
+Reforestación Cerro Azul             2026-10-17  Reforestación  200                0.00           3
+Reciclaje comunitario San Miguelito  2026-10-31  Reciclaje      0                  350.50         1
+---------------------------------------------------------------------------------------------------------------
+Total                                                           200                350.50         4

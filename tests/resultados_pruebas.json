@@ -1,0 +1,522 @@
+[
+ {
+  "id": "PF-01",
+  "tipo": "Funcional",
+  "cu": "Seguridad",
+  "desc": "Inicio de sesión válido",
+  "entrada": "admin@ecopanama.org / Eco2026!",
+  "esperado": "Se muestra \"Bienvenido/a\"",
+  "obtenido": "Pantalla de bienvenida",
+  "estado": "APROBADO"
+ },
+ {
+  "id": "PF-02",
+  "tipo": "Funcional",
+  "cu": "Seguridad",
+  "desc": "Inicio de sesión con contraseña incorrecta",
+  "entrada": "admin@ecopanama.org / mala",
+  "esperado": "Mensaje de error",
+  "obtenido": "Mensaje de error",
+  "estado": "APROBADO"
+ },
+ {
+  "id": "PS-03",
+  "tipo": "Seguridad",
+  "cu": "Seguridad",
+  "desc": "Acceso sin sesión a página protegida",
+  "entrada": "GET reporte_donaciones sin login",
+  "esperado": "Redirige a login",
+  "obtenido": "Redirigido a login",
+  "estado": "APROBADO"
+ },
+ {
+  "id": "PS-04",
+  "tipo": "Seguridad",
+  "cu": "Seguridad",
+  "desc": "Control de acceso por rol (mínimo privilegio)",
+  "entrada": "Voluntario solicita reporte de donaciones",
+  "esperado": "HTTP 403",
+  "obtenido": "HTTP 403",
+  "estado": "APROBADO"
+ },
+ {
+  "id": "PS-05",
+  "tipo": "Seguridad",
+  "cu": "Seguridad",
+  "desc": "Protección CSRF",
+  "entrada": "POST inscribir sin token",
+  "esperado": "HTTP 419",
+  "obtenido": "HTTP 419",
+  "estado": "APROBADO"
+ },
+ {
+  "id": "PS-06",
+  "tipo": "Seguridad",
+  "cu": "Seguridad",
+  "desc": "Inyección SQL en inicio de sesión",
+  "entrada": "correo: ' OR '1'='1' --",
+  "esperado": "Acceso denegado",
+  "obtenido": "Acceso denegado, sin error 500",
+  "estado": "APROBADO"
+ },
+ {
+  "id": "PS-07",
+  "tipo": "Seguridad",
+  "cu": "CU-02",
+  "desc": "Escape de salida (XSS)",
+  "entrada": "Nombre \"<script>alert(1)</script>\"",
+  "esperado": "Se muestra como texto",
+  "obtenido": "Script escapado en pantalla",
+  "estado": "APROBADO"
+ },
+ {
+  "id": "PS-08",
+  "tipo": "Seguridad",
+  "cu": "Seguridad",
+  "desc": "Contraseñas almacenadas con hash",
+  "entrada": "Consulta a BD",
+  "esperado": "Hash bcrypt ($2y$)",
+  "obtenido": "$2y$",
+  "estado": "APROBADO"
+ },
+ {
+  "id": "PF-09",
+  "tipo": "Funcional",
+  "cu": "CU-02",
+  "desc": "Registro de voluntario válido",
+  "entrada": "Datos completos y válidos",
+  "esperado": "Registro exitoso",
+  "obtenido": "Mensaje de éxito",
+  "estado": "APROBADO"
+ },
+ {
+  "id": "PF-10",
+  "tipo": "Funcional",
+  "cu": "CU-02",
+  "desc": "Registro con correo duplicado",
+  "entrada": "nuevo@correo.com otra vez",
+  "esperado": "Error de duplicado",
+  "obtenido": "Mensaje de duplicado",
+  "estado": "APROBADO"
+ },
+ {
+  "id": "PF-11",
+  "tipo": "Funcional",
+  "cu": "CU-02",
+  "desc": "Registro con contraseña débil",
+  "entrada": "Contraseña de 4 caracteres",
+  "esperado": "Error de validación",
+  "obtenido": "Datos inválidos",
+  "estado": "APROBADO"
+ },
+ {
+  "id": "PF-12",
+  "tipo": "Funcional",
+  "cu": "CU-02",
+  "desc": "Registro de menor de 16 años",
+  "entrada": "Nacimiento hace 10 años",
+  "esperado": "Error de validación",
+  "obtenido": "Datos inválidos",
+  "estado": "APROBADO"
+ },
+ {
+  "id": "PF-13",
+  "tipo": "Integración",
+  "cu": "CU-02",
+  "desc": "Voluntario y usuario creados atómicamente",
+  "entrada": "Consulta a BD",
+  "esperado": "Usuario con rol VOLUNTARIO y fila en voluntario",
+  "obtenido": "1 fila",
+  "estado": "APROBADO"
+ },
+ {
+  "id": "PF-14",
+  "tipo": "Funcional",
+  "cu": "CU-01",
+  "desc": "Consultar jornadas disponibles",
+  "entrada": "Voluntario abre listado",
+  "esperado": "Aparece \"Reforestación Cerro Ancón\"",
+  "obtenido": "Jornada listada",
+  "estado": "APROBADO"
+ },
+ {
+  "id": "PF-15",
+  "tipo": "Funcional",
+  "cu": "CU-01",
+  "desc": "Inscripción con cupo",
+  "entrada": "María en jornada 5",
+  "esperado": "Inscripción confirmada",
+  "obtenido": "Confirmación",
+  "estado": "APROBADO"
+ },
+ {
+  "id": "PF-16",
+  "tipo": "Funcional",
+  "cu": "CU-01",
+  "desc": "Inscripción duplicada",
+  "entrada": "María en jornada 5 otra vez",
+  "esperado": "Ya está inscrito",
+  "obtenido": "Mensaje",
+  "estado": "APROBADO"
+ },
+ {
+  "id": "PF-17",
+  "tipo": "Funcional",
+  "cu": "CU-01 A1",
+  "desc": "Inscripción sin cupo (cupo 2, ocupados 2)",
+  "entrada": "José en jornada 4",
+  "esperado": "Sin cupo",
+  "obtenido": "Mensaje sin cupo",
+  "estado": "APROBADO"
+ },
+ {
+  "id": "PF-18",
+  "tipo": "Funcional",
+  "cu": "CU-01",
+  "desc": "Inscripción en jornada cerrada/pasada",
+  "entrada": "José en jornada 1",
+  "esperado": "No abierta",
+  "obtenido": "Mensaje",
+  "estado": "APROBADO"
+ },
+ {
+  "id": "PF-19",
+  "tipo": "Funcional",
+  "cu": "CU-01 A3",
+  "desc": "Cancelar inscripción vigente",
+  "entrada": "María cancela una inscripción futura",
+  "esperado": "Inscripción cancelada",
+  "obtenido": "Mensaje de cancelación",
+  "estado": "APROBADO"
+ },
+ {
+  "id": "PI-20",
+  "tipo": "Integración",
+  "cu": "CU-01",
+  "desc": "Cupo se libera tras cancelar",
+  "entrada": "José intenta jornada 4",
+  "esperado": "Inscripción confirmada (o ya había cupo)",
+  "obtenido": "Resultado",
+  "estado": "APROBADO"
+ },
+ {
+  "id": "PF-21",
+  "tipo": "Funcional",
+  "cu": "CU-01",
+  "desc": "No se puede cancelar inscripción de jornada pasada",
+  "entrada": "POST cancelar id=1 (jornada 2026-10-17)",
+  "esperado": "Rechazado",
+  "obtenido": "Estado en BD: CONFIRMADA",
+  "estado": "APROBADO"
+ },
+ {
+  "id": "PI-22",
+  "tipo": "Integración",
+  "cu": "CU-01",
+  "desc": "Sobrecupo imposible",
+  "entrada": "Consulta de inscripciones confirmadas vs cupo",
+  "esperado": "confirmadas <= cupo en todas las jornadas",
+  "obtenido": "0 jornadas con sobrecupo",
+  "estado": "APROBADO"
+ },
+ {
+  "id": "PF-23",
+  "tipo": "Funcional",
+  "cu": "CU-03",
+  "desc": "Registrar donación en EUR",
+  "entrada": "50 EUR con tarjeta",
+  "esperado": "Donación registrada con recibo (John usa interfaz en inglés)",
+  "obtenido": "Recibo emitido",
+  "estado": "APROBADO"
+ },
+ {
+  "id": "PI-24",
+  "tipo": "Integración",
+  "cu": "CU-03",
+  "desc": "Donación y recibo en una transacción",
+  "entrada": "Consulta a BD",
+  "esperado": "Recibo REC-2026-#### por 50.00",
+  "obtenido": "REC-2026-0005 50.00",
+  "estado": "APROBADO"
+ },
+ {
+  "id": "PF-25",
+  "tipo": "Funcional",
+  "cu": "CU-03",
+  "desc": "Donación con monto negativo",
+  "entrada": "-10",
+  "esperado": "Datos inválidos",
+  "obtenido": "Invalid data",
+  "estado": "APROBADO"
+ },
+ {
+  "id": "PF-26",
+  "tipo": "Funcional",
+  "cu": "CU-03",
+  "desc": "Donación con monto no numérico",
+  "entrada": "abc",
+  "esperado": "Datos inválidos",
+  "obtenido": "Invalid data",
+  "estado": "APROBADO"
+ },
+ {
+  "id": "PS-27",
+  "tipo": "Seguridad",
+  "cu": "CU-03",
+  "desc": "Un donante no ve recibos ajenos",
+  "entrada": "Donante Verde abre recibo del recibo de John",
+  "esperado": "HTTP 404",
+  "obtenido": "HTTP 404",
+  "estado": "APROBADO"
+ },
+ {
+  "id": "PF-28",
+  "tipo": "Funcional",
+  "cu": "CU-03",
+  "desc": "Anular donación (administrador)",
+  "entrada": "Admin anula la donación #2",
+  "esperado": "Donación anulada",
+  "obtenido": "Mensaje",
+  "estado": "APROBADO"
+ },
+ {
+  "id": "PF-29",
+  "tipo": "Funcional",
+  "cu": "CU-03",
+  "desc": "Anular donación ya anulada",
+  "entrada": "Admin anula la #2 otra vez",
+  "esperado": "No permitido",
+  "obtenido": "Mensaje",
+  "estado": "APROBADO"
+ },
+ {
+  "id": "PS-30",
+  "tipo": "Seguridad",
+  "cu": "CU-03",
+  "desc": "Donante no puede anular",
+  "entrada": "Donante POST anular",
+  "esperado": "HTTP 403",
+  "obtenido": "HTTP 403",
+  "estado": "APROBADO"
+ },
+ {
+  "id": "PF-31",
+  "tipo": "Funcional",
+  "cu": "CU-04",
+  "desc": "Reporte con totales en USD y exclusión de anuladas",
+  "entrada": "Período 2026-10-01 a 2026-11-07",
+  "esperado": "Total 1,575.50 USD",
+  "obtenido": "Total 1,575.50",
+  "estado": "APROBADO"
+ },
+ {
+  "id": "PF-32",
+  "tipo": "Funcional",
+  "cu": "CU-04 A1",
+  "desc": "Reporte sin resultados",
+  "entrada": "Período 2025-01-01 a 2025-01-31",
+  "esperado": "Mensaje sin resultados",
+  "obtenido": "Mensaje",
+  "estado": "APROBADO"
+ },
+ {
+  "id": "PF-33",
+  "tipo": "Funcional",
+  "cu": "CU-04",
+  "desc": "Rango de fechas inválido",
+  "entrada": "desde > hasta",
+  "esperado": "Error",
+  "obtenido": "Error de datos",
+  "estado": "APROBADO"
+ },
+ {
+  "id": "PF-34",
+  "tipo": "Funcional",
+  "cu": "CU-04",
+  "desc": "Exportar a XLS",
+  "entrada": "fmt=xls",
+  "esperado": "application/vnd.ms-excel con tabla",
+  "obtenido": "application/vnd.ms-excel; charset=UTF-8",
+  "estado": "APROBADO"
+ },
+ {
+  "id": "PF-35",
+  "tipo": "Funcional",
+  "cu": "CU-04",
+  "desc": "Exportar a TXT",
+  "entrada": "fmt=txt",
+  "esperado": "text/plain con totales",
+  "obtenido": "text/plain; charset=UTF-8",
+  "estado": "APROBADO"
+ },
+ {
+  "id": "PF-36",
+  "tipo": "Funcional",
+  "cu": "CU-04",
+  "desc": "Exportar a PDF",
+  "entrada": "fmt=pdf",
+  "esperado": "PDF válido, legible, con acentos",
+  "obtenido": "PDF 1217 bytes; texto legible: True",
+  "estado": "APROBADO"
+ },
+ {
+  "id": "PF-37",
+  "tipo": "Funcional",
+  "cu": "CU-06",
+  "desc": "Planificar jornada válida",
+  "entrada": "Siembra Darién, cupo 15",
+  "esperado": "Jornada publicada",
+  "obtenido": "Jornada visible",
+  "estado": "APROBADO"
+ },
+ {
+  "id": "PF-38",
+  "tipo": "Funcional",
+  "cu": "CU-06 A1",
+  "desc": "Planificar sin recursos",
+  "entrada": "recursos vacío",
+  "esperado": "No se publica",
+  "obtenido": "Error",
+  "estado": "APROBADO"
+ },
+ {
+  "id": "PF-39",
+  "tipo": "Funcional",
+  "cu": "CU-06",
+  "desc": "Planificar con fecha pasada",
+  "entrada": "fecha 2020-01-01",
+  "esperado": "Error",
+  "obtenido": "Error",
+  "estado": "APROBADO"
+ },
+ {
+  "id": "PF-40",
+  "tipo": "Funcional",
+  "cu": "CU-06",
+  "desc": "Hora fin anterior a hora inicio",
+  "entrada": "12:00 → 07:00",
+  "esperado": "Error",
+  "obtenido": "Error",
+  "estado": "APROBADO"
+ },
+ {
+  "id": "PS-41",
+  "tipo": "Seguridad",
+  "cu": "CU-06",
+  "desc": "Voluntario no puede planificar",
+  "entrada": "Voluntario abre planificar",
+  "esperado": "HTTP 403",
+  "obtenido": "HTTP 403",
+  "estado": "APROBADO"
+ },
+ {
+  "id": "PF-42",
+  "tipo": "Funcional",
+  "cu": "Asistencia",
+  "desc": "Registrar asistencia y generar certificados",
+  "entrada": "Emily presente 3 h en jornada 1",
+  "esperado": "Certificado emitido",
+  "obtenido": "Mensaje",
+  "estado": "APROBADO"
+ },
+ {
+  "id": "PI-43",
+  "tipo": "Integración",
+  "cu": "Asistencia",
+  "desc": "Voluntario ve su certificado",
+  "entrada": "Emily abre Mis certificados",
+  "esperado": "Código CERT-2026-#### con 3.0 h",
+  "obtenido": "Certificado listado",
+  "estado": "APROBADO"
+ },
+ {
+  "id": "PI-44",
+  "tipo": "Integración",
+  "cu": "Asistencia",
+  "desc": "No se duplican certificados",
+  "entrada": "Reenviar el formulario",
+  "esperado": "0 certificados nuevos",
+  "obtenido": "Mensaje",
+  "estado": "APROBADO"
+ },
+ {
+  "id": "PF-45",
+  "tipo": "Funcional",
+  "cu": "CU-05",
+  "desc": "Registrar resultados válidos",
+  "entrada": "Jornada 1: 200 árboles, 3 participantes",
+  "esperado": "Guardado y reporte de impacto",
+  "obtenido": "Reporte de impacto",
+  "estado": "APROBADO"
+ },
+ {
+  "id": "PF-46",
+  "tipo": "Funcional",
+  "cu": "CU-05 A1",
+  "desc": "Resultados negativos",
+  "entrada": "kg = -5",
+  "esperado": "Rechazado",
+  "obtenido": "Datos inválidos",
+  "estado": "APROBADO"
+ },
+ {
+  "id": "PF-47",
+  "tipo": "Funcional",
+  "cu": "CU-05",
+  "desc": "Resultados de jornada futura",
+  "entrada": "Jornada 5 (futura)",
+  "esperado": "Rechazado",
+  "obtenido": "Datos inválidos",
+  "estado": "APROBADO"
+ },
+ {
+  "id": "PI-48",
+  "tipo": "Integración",
+  "cu": "CU-05",
+  "desc": "Totales del reporte de impacto",
+  "entrada": "Jornada 1: 200 árboles; jornada 2: 350.50 kg",
+  "esperado": "Total 200 árboles y 350.50 kg",
+  "obtenido": "Totales",
+  "estado": "APROBADO"
+ },
+ {
+  "id": "PF-49",
+  "tipo": "Funcional",
+  "cu": "CU-05",
+  "desc": "Exportar impacto XLS y PDF",
+  "entrada": "fmt=xls / fmt=pdf",
+  "esperado": "Archivos válidos",
+  "obtenido": "xls+pdf",
+  "estado": "APROBADO"
+ },
+ {
+  "id": "PF-50",
+  "tipo": "Funcional",
+  "cu": "I18N",
+  "desc": "Cambio de idioma a inglés",
+  "entrada": "ES → EN",
+  "esperado": "Interfaz en inglés",
+  "obtenido": "Título en inglés",
+  "estado": "APROBADO"
+ },
+ {
+  "id": "PF-51",
+  "tipo": "Funcional",
+  "cu": "Multi-moneda",
+  "desc": "Conversión a USD con tasa vigente",
+  "entrada": "200 EUR a tasa 1.08",
+  "esperado": "USD 216.00 en recibo",
+  "obtenido": "Recibo muestra USD",
+  "estado": "APROBADO"
+ },
+ {
+  "id": "PI-52",
+  "tipo": "Integración",
+  "cu": "Auditoría",
+  "desc": "Acciones críticas auditadas",
+  "entrada": "Consulta tabla auditoria",
+  "esperado": "Existen LOGIN, ANULA_DONACION, INSCRIPCION",
+  "obtenido": "3",
+  "estado": "APROBADO"
+ }
+]

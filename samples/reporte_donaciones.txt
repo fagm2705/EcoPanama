@@ -1,0 +1,10 @@
+EcoPanamá - Reporte de donaciones 2026-10-01 / 2026-11-30
+Generado: 2026-11-13 14:40
+
+#  Fecha       Donante               Tipo       Monto     Moneda  USD
+--------------------------------------------------------------------------
+1  2026-10-05  Fundación Verde S.A.  MONETARIA  1,500.00  PAB     1,500.00
+3  2026-11-03  John Smith            MONETARIA  75.50     USD     75.50
+5  2026-11-13  John Smith            MONETARIA  50.00     EUR     54.00
+--------------------------------------------------------------------------
+                                                          Total   1,629.50
