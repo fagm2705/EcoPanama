@@ -8,7 +8,7 @@ mysql -u root -p --default-character-set=utf8mb4 < 03_backup_ecopanama.sql   # o
 mysql -u root -p < 00_crear_usuario_app.sql
 cd .. && php -S 0.0.0.0:8080 -t public
 ```
-Abrir http://localhost:8080/index.php · Usuarios de prueba (contraseña `Eco2026!`):
+Abrir Sistema en línea: https://ecopanama.42web.io/index.php?p=login · Usuarios de prueba (contraseña `Eco2026!`):
 admin@ecopanama.org, proyectos@ecopanama.org, voluntariado@ecopanama.org, maria@correo.com, donante@verde.com, john@correo.com
 
 ## Pruebas
