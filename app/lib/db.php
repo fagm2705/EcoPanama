@@ -23,6 +23,18 @@ function last_id(): int { return (int) db()->lastInsertId(); }
 function audit(string $accion, string $detalle = ''): void {
     ex('INSERT INTO auditoria (id_usuario,accion,detalle) VALUES (?,?,?)', [$_SESSION['uid'] ?? null, $accion, mb_substr($detalle, 0, 300)]);
 }
-function notify(int $idUsuario, string $asunto, string $mensaje): void {
+function notify(int $idUsuario, string $asunto, string $mensaje, bool $aunInactivo = false): void {
     ex('INSERT INTO notificacion (id_usuario,asunto,mensaje) VALUES (?,?,?)', [$idUsuario, $asunto, $mensaje]);
+    queue_notification_mail($idUsuario, $asunto, $mensaje, $aunInactivo);   // además de guardarla, la envía por correo (lib/mail.php)
+}
+/** Notifica (interna + correo) a todos los usuarios activos de los roles indicados. */
+function notify_roles(array $roles, string $asunto, string $mensaje): void {
+    $in = implode(',', array_fill(0, count($roles), '?'));
+    foreach (q("SELECT u.id_usuario FROM usuario u JOIN rol r ON r.id_rol=u.id_rol WHERE u.estado='ACTIVO' AND r.nombre IN ($in)", $roles) as $r)
+        notify((int)$r['id_usuario'], $asunto, $mensaje);
+}
+/** Notifica a los voluntarios con inscripción CONFIRMADA en una jornada. */
+function notify_inscritos(int $idJornada, string $asunto, string $mensaje): void {
+    foreach (q('SELECT v.id_usuario FROM inscripcion i JOIN voluntario v ON v.id_voluntario=i.id_voluntario WHERE i.id_jornada=? AND i.estado="CONFIRMADA"', [$idJornada]) as $r)
+        notify((int)$r['id_usuario'], $asunto, $mensaje);
 }

@@ -1,9 +1,10 @@
 <?php
 /** Internacionalización (Entregable I: multi-idioma). Idiomas: es, en. */
-function t(string $k, array $args = []): string {
+function t(string $k, array $args = []): string { return t_l($_SESSION['lang'] ?? 'es', $k, $args); }
+/** Traducción en un idioma explícito (p. ej. correos al idioma del destinatario) */
+function t_l(string $lang, string $k, array $args = []): string {
     static $d = null;
     $d ??= require __DIR__ . '/lang.php';
-    $lang = $_SESSION['lang'] ?? 'es';
     $s = $d[$lang][$k] ?? $d['es'][$k] ?? $k;
     return $args ? vsprintf($s, $args) : $s;
 }

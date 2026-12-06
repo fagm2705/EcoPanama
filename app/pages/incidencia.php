@@ -5,7 +5,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $desc = trim($_POST['descripcion'] ?? ''); $g = $_POST['gravedad'] ?? '';
     if ($desc === '' || mb_strlen($desc) > 300 || !in_array($g, ['BAJA', 'MEDIA', 'ALTA'], true) || !q1('SELECT 1 FROM jornada WHERE id_jornada=?', [(int)($_POST['j'] ?? 0)]))
         flash(t('invalid', [t('description')]), 'err');
-    else { ex('INSERT INTO incidencia (id_jornada,descripcion,gravedad) VALUES (?,?,?)', [(int)$_POST['j'], $desc, $g]); audit('INCIDENCIA', $g); flash(t('saved')); redirect('incidencia'); }
+    else { ex('INSERT INTO incidencia (id_jornada,descripcion,gravedad) VALUES (?,?,?)', [(int)$_POST['j'], $desc, $g]);
+        if ($g === 'ALTA') { $nj = q1('SELECT nombre FROM jornada WHERE id_jornada=?', [(int)$_POST['j']])['nombre'];
+            notify_roles(['ADMINISTRADOR'], 'Incidencia de gravedad ALTA', 'Jornada "' . $nj . '": ' . $desc); }
+        audit('INCIDENCIA', $g); flash(t('saved')); redirect('incidencia'); }
 }
 $list = q('SELECT i.*, j.nombre FROM incidencia i JOIN jornada j ON j.id_jornada=i.id_jornada ORDER BY i.fecha DESC LIMIT 20');
 render_header(t('incident')); ?>

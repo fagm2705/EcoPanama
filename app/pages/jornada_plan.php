@@ -1,6 +1,6 @@
 <?php
 // CU-06 Planificar Jornada Ambiental
-require_role('COORD_PROYECTOS');
+require_role('COORD_PROYECTOS', 'ADMINISTRADOR');
 $tipos = q('SELECT * FROM tipo_jornada');
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $d = array_map('trim', $_POST); $err = [];
@@ -16,6 +16,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     else {
         ex('INSERT INTO jornada (id_tipo_jornada,id_coordinador,nombre,fecha,hora_inicio,hora_fin,ubicacion,recursos,cupo_maximo,estado) VALUES (?,?,?,?,?,?,?,?,?,"PUBLICADA")',
            [(int)$d['tipo'], user()['id'], $d['nombre'], $d['fecha'], $d['inicio'], $d['fin'], $d['ubicacion'], $d['recursos'], (int)$d['cupo']]);
+        if (cfg('mail_nueva_jornada', true))
+            notify_roles(['VOLUNTARIO'], 'Nueva jornada disponible', 'Se publicó la jornada "' . $d['nombre'] . '" el ' . $d['fecha'] . ' de ' . $d['inicio'] . ' a ' . $d['fin'] . ' en ' . $d['ubicacion'] . '. Inscríbase en EcoPanamá.');
         audit('PLANIFICA_JORNADA', $d['nombre']); flash(t('plan_ok')); redirect('jornadas');
     }
 }

@@ -8,6 +8,6 @@ render_header(t('login')); ?>
   <label><?= e(t('email')) ?><input type="email" name="correo" required autofocus></label>
   <label><?= e(t('password')) ?><input type="password" name="clave" required></label>
   <button class="btn"><?= e(t('enter')) ?></button>
-  <p><a href="index.php?p=registro"><?= e(t('register')) ?></a></p>
+  <p><a href="index.php?p=registro"><?= e(t('register')) ?></a> · <a href="index.php?p=olvide_clave"><?= e(t('forgot')) ?></a></p>
 </form>
-<?php render_footer();
+<?php render_about(); render_footer();

@@ -177,6 +177,26 @@ CREATE TABLE resultado_jornada (
   CONSTRAINT ck_res_pos CHECK (arboles_sembrados >= 0 AND kg_reciclados >= 0 AND participantes >= 0)
 ) ENGINE=InnoDB;
 
+CREATE TABLE resultado_arbol (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  id_resultado INT NOT NULL,
+  especie VARCHAR(80) NOT NULL,
+  cantidad INT NOT NULL DEFAULT 0,
+  KEY idx_resarb_res (id_resultado),
+  CONSTRAINT fk_resarb_res FOREIGN KEY (id_resultado) REFERENCES resultado_jornada(id_resultado) ON DELETE CASCADE,
+  CONSTRAINT ck_resarb_pos CHECK (cantidad >= 0)
+) ENGINE=InnoDB;
+
+CREATE TABLE resultado_reciclaje (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  id_resultado INT NOT NULL,
+  material VARCHAR(80) NOT NULL,
+  kg DECIMAL(10,2) NOT NULL DEFAULT 0,
+  KEY idx_resrec_res (id_resultado),
+  CONSTRAINT fk_resrec_res FOREIGN KEY (id_resultado) REFERENCES resultado_jornada(id_resultado) ON DELETE CASCADE,
+  CONSTRAINT ck_resrec_pos CHECK (kg >= 0)
+) ENGINE=InnoDB;
+
 CREATE TABLE reporte_impacto (
   id_reporte INT AUTO_INCREMENT PRIMARY KEY,
   id_resultado INT NOT NULL,
